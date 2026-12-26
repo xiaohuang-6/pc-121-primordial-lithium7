@@ -1,0 +1,11 @@
+PC-121 VERIFY OK
+T1={'t1_eta_nogo_sigma': '128.5765', 't1_ntof18_shift_pct': '-7.382'}
+T2={'t2_rijal_drop_pct': '0.269', 't2_p0_7be3': '1.360e-05'}
+T3={'t3_kappa_2p2MK': '86.22900', 't3_v7_v6': '1.209686'}
+T4={'t4_BD_nogo_sigma': '39.41594', 't4_qball_early': '0.574359'}
+T5={'t5_pdg_dh_mean': '25.07761', 't5_pdg_li_sigma': '4.3992'}
+AUDIT={'audit_sources': 46, 'audit_findings': 11}
+NETWORK={'slurm_job': '63965935', 'c99_b_err': '1.74e-13', 'mc_draws': 10000}
+HYGIENE={'PYC_COUNT': 0, 'LEAK_HITS': 0, 'REDIST_SOURCE_FILES': 0}
+MANIFEST_FILES_VERIFIED=25
+TAMPER_TESTS=18/18

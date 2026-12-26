@@ -1,0 +1,403 @@
+{
+  "arb80_checks": {
+    "F10_ln_3": "1.09861228867",
+    "F11_minus_25_alpha_over_4pi": "-0.0145176216611",
+    "F2_exp_pos_vs_neg_at_T9_0p1": "259.8993171"
+  },
+  "audit_title": "PC-121 Primary-Source Verbatim Errata Audit (46 OA sources: 45 arXiv e-prints + PDG 2026 PDF)",
+  "card_listed_sources_covered": 4,
+  "card_listed_sources_total": 5,
+  "finding_count": 11,
+  "findings": [
+    {
+      "corrected": "({}^3\\mathrm{He}/\\mathrm{H}) = (1.0039 \\pm 0.0090) \\times 10^{-5} = (10.039 \\pm 0.090) \\times 10^{-6}",
+      "factor_off": "10",
+      "id": "F1",
+      "issue": "Factor-of-10 exponent error in Reviews of Modern Physics summary abundance for 3He/H: prints 1.0039e-4 instead of 1.0039e-5 (cf. Table I L429 = 0.9996e-5 and Pitrou et al. 2018 Table 8 citing Cyb16 as 1.0039 +/- 0.0090e-5).",
+      "location": "Main text, L1272 (Sec. IV summary equation)",
+      "severity": "major_10x_error",
+      "source": "1505.01076",
+      "verbatim_excerpt": "\\he{3}/{\\rm H} &=& (10.039\\pm0.090)\\times 10^{-5}"
+    },
+    {
+      "corrected": "\\exp\\{-1.29043 / T_9^{1/3}\\} \\;\\Rightarrow\\; f_{dp\\gamma}(0.1)=5.59,\\; f_{dp\\gamma}(0.5)=123.0\\;\\mathrm{cm^3\\,mol^{-1}\\,s^{-1}}",
+      "factor_off": "160x at T9=0.1; 37x at T9=0.5",
+      "id": "F2",
+      "issue": "Missing minus sign in the Gamow-like exponential of d(p,gamma)3He forward rate fit: +1.29043/T9^(1/3) inflates the rate to 1.45e3 (T9=0.1) and 3.18e3 (T9=0.5), ~160x and ~37x above the physical rate (destroying D/H to ~3e-10 in our solver). Both uncertainty exponentials right below (L3699, L3713) are negative.",
+      "location": "Appendix A, L3683 (Eq. for f_{dp gamma})",
+      "severity": "major_sign_error",
+      "source": "astro-ph/0408076",
+      "verbatim_excerpt": "f_{dp\\gamma} = T_9^{-2/3} \\exp\\{1.29043 / T_9^{1/3}\\} [-15.7097 + ...]"
+    },
+    {
+      "corrected": "1.68 \\, T_9^{2/3},\\quad +5.612 \\, e^{-3\\,T_9}",
+      "factor_off": "non-standard LaTeX literal",
+      "id": "F3",
+      "issue": "Leaked FORTRAN double-precision literals (1.68d0 and 5.612d0) inside published LaTeX rate expressions (note also line-wrapped valid LaTeX T_9^{\\frac\\n43} on L4379-4380, which evaluates to T_9^{4/3}).",
+      "location": "Appendix A, L4378 (f_{tp gamma}) & L4230 (delta f_{alpha d gamma})",
+      "severity": "minor_syntax_leak",
+      "source": "astro-ph/0408076",
+      "verbatim_excerpt": "1.68d0 \\, T_9^{\\frac 23} ... +5.612d0 \\, e^{- 3 \\, T_9}"
+    },
+    {
+      "corrected": "With dimensionless m_q/Lambda_QCD variation, z_D = -65.38, z_3He = -23.66, z_7Li = +237.40.",
+      "factor_off": "sign flip on R-slope of D and 7Li",
+      "id": "F4",
+      "issue": "Inverts Delta m_N/m_N = 0.052 Delta m_q/m_q (valid at fixed Lambda_QCD) while letting Lambda_QCD vary as R (Delta alpha/alpha), substituting Delta m_q/m_q = [0.8 R + 0.2(1+S)]/0.052 into B_T..B_7Be without subtracting Delta Lambda_QCD/Lambda_QCD = R. Reproduces Table 2 to ~1% (42.09, 39.32, 36.57; -161.26, -149.17, -206.06). Subtracting R flips the signs of both z_D (+36.6 -> -65.4) and z_7Li (-200.9 -> +237.4).",
+      "location": "Sec. 3 & Appendix Table 2 (L96, L122-135, L145-150)",
+      "severity": "major_dimensional_inconsistency",
+      "source": "2001.01787",
+      "verbatim_excerpt": "D:(42.0,39.2,36.6),\\; {}^3\\mathrm{He}:(1.27,0.72,-89.5),\\; {}^4\\mathrm{He}:(-4.6,-5.0,14.6),\\; {}^7\\mathrm{Li}:(-166.6,-151.6,-200.9)"
+    },
+    {
+      "corrected": "Unification at 12.5 ppm: Y_p=0.2462, 3He/H=1.032, D/H=2.694, 7Li/H=3.40; Dilaton at 19.9 ppm: Y_p=0.2549, 3He/H=0.865, D/H=2.657, 7Li/H=3.15.",
+      "factor_off": "column swap",
+      "id": "F5",
+      "issue": "Unification (R=36, S=160, 12.5 ppm) and Dilaton (R=109.4, S=0, 19.9 ppm) entries are swapped on Y_p and 3He/H relative to the paper's own Table 2 + Eq. (157): Table 2 yields Unification Y_p=0.24623, 3He/H=1.032 vs Dilaton Y_p=0.25492, 3He/H=0.865. 2611.26691 Table S2 (tab:global, L615) subsequently quotes the swapped 'unification: Y_p=0.254+/-0.002'.",
+      "location": "Table 6 (L258-262); propagated verbatim into 2611.26691 Table S2 (tab:global, L615)",
+      "severity": "major_table_swap_propagated",
+      "source": "2001.01787",
+      "verbatim_excerpt": "Unification: Y_p = 0.254\\pm0.002,\\; {}^3\\mathrm{He}/H = 0.88\\pm0.05;\\quad Dilaton: Y_p = 0.244\\pm0.001,\\; {}^3\\mathrm{He}/H = 1.08\\pm0.03"
+    },
+    {
+      "corrected": "Y_p = 0.240^{+0.024}_{-0.025} (95% CL)",
+      "factor_off": "10",
+      "id": "F6",
+      "issue": "10x uncertainty error on the Planck CMB-only nucleon fraction Y_p: prints +0.24/-0.25 instead of +0.024/-0.025.",
+      "location": "Page 7, right column (CMB damping-tail Y_p)",
+      "severity": "major_10x_error",
+      "source": "PDG-2026-Sec24",
+      "verbatim_excerpt": "gives a 4He mass fraction 0.239^{+0.024}_{-0.025}, and nucleon fraction Y_p = 0.240^{+0.24}_{-0.25}, both at 95% CL"
+    },
+    {
+      "corrected": "3H(4He,gamma)7Li; N_nu^CMB = 2.92^{+0.36}_{-0.37}; neutrino heating effects; Phys. Rev. C 78, 064614 (2008).",
+      "factor_off": "typographical / charge-conservation",
+      "id": "F7",
+      "issue": "Four verified errata in PDG 2026: (a) 3He(4He,gamma)7Li violates charge conservation (must be 3H(4He,gamma)7Li); (b) duplicate plus sign +0.36/+0.37 instead of +0.36/-0.37; (c) 'heading' for 'heating'; (d) Ref [33] article number 012 leaked from Ref [26] JCAP 0811, 012 \u2014 actual PRC 78 article number is 064614 (DOI 10.1103/PhysRevC.78.064614).",
+      "location": "Page 2 left col; Page 10 left col; Page 12 Ref [33]",
+      "severity": "moderate_sign_and_reaction_typos",
+      "source": "PDG-2026-Sec24",
+      "verbatim_excerpt": "3He(4He,gamma)7Li and 3He(4He,gamma)7Be | N_nu^CMB = 2.92^{+0.36}_{+0.37} | neutrino heading effects | [33] R.H. Cyburt and B. Davids, Phys. Rev. C78, 012 (2008)"
+    },
+    {
+      "corrected": "\\Omega_b h^2 = 0.024 \\pm 0.001,\\quad Y_p = 0.2491^{+0.0004}_{-0.0005}",
+      "factor_off": "10",
+      "id": "F8",
+      "issue": "10x error on Y_p uncertainty (prints +0.004/-0.005 instead of +0.0004/-0.0005; cf. L444 Y_p = 0.2484^{+0.0004}_{-0.0005}) and omitted h^2 factor in Omega_b = 0.024 +/- 0.001 (cf. L271 Omega_b h^2 = 0.024 +/- 0.001).",
+      "location": "cfo_final.tex L525 & L529 (WMAP-only sensitivity check)",
+      "severity": "major_10x_error",
+      "source": "astro-ph/0302431",
+      "verbatim_excerpt": "\\omb = 0.024 \\pm 0.001 ... Y_p = 0.2491^{+0.004}_{-0.005}"
+    },
+    {
+      "corrected": "11: {}^3\\mathrm{He}(\\alpha,\\gamma){}^7\\mathrm{Be},\\quad \\eta_{\\rm wmap}",
+      "factor_off": "reaction-label mismatch",
+      "id": "F9",
+      "issue": "Reaction 11 in the BBN network figure labels 7Be production as 4He(alpha,gamma)7Be (mass/charge mismatch; must be 3He(alpha,gamma)7Be; comment L377 also writes 3H(a,g)7Be); plus subscript mwap->wmap and copy typos.",
+      "location": "LiProb_BDFields.tex L415 (Fig. 1), L739, L242, L531, L564",
+      "severity": "moderate_reaction_and_label_typos",
+      "source": "1203.3551",
+      "verbatim_excerpt": "11: \\he4(\\alpha,\\gamma)\\be7 | \\eta_{\\rm mwap} | Freidmann | by a the reduced | Fore each"
+    },
+    {
+      "corrected": "\\mathrm{RHS} = \\ln(3) \\approx 1.098612",
+      "factor_off": "3.30x (ln 3 vs 1/3)",
+      "id": "F10",
+      "issue": "Equation (result) defines the RHS as ln(Y_i/Y_f) > 0, so a factor-of-3 suppression (Y_f = Y_i/3) requires RHS = ln(3) = 1.0986, not 1/3 (which would correspond to Y_f/Y_i). Also explicitly documents the erroneous gamma+7Be cross section in the appendix of Cyburt et al. (2002, astro-ph/0211258).",
+      "location": "Main text L127 vs L133",
+      "severity": "moderate_equation_inversion",
+      "source": "1502.01250",
+      "verbatim_excerpt": "\\ln(Y_{{}^7\\mathrm{Be}}(z_i)/Y_{{}^7\\mathrm{Be}}(z_f)) = \\int ... ; \\text{equating RHS to } \\sim 1/3"
+    },
+    {
+      "corrected": "\\delta g_\\rho \\simeq \\delta g_P \\simeq -\\frac{25\\alpha}{4\\pi} \\simeq -0.01452",
+      "factor_off": "sign flip",
+      "id": "F11",
+      "issue": "Missing minus sign on the numerical evaluation -25*alpha/(4*pi) = -0.014518 (while the other 6 errata listed in 2011.11320 L501-518 \u2014 e.g., Table 5 0.24710 and Eq. (105) 1.75838 \u2014 are already patched in the live arXiv v-latest source).",
+      "location": "PhysReptRevised.tex L1283 (cf. erratum list in 2011.11320 L501-518)",
+      "severity": "minor_sign_typo_remaining_in_arxiv",
+      "source": "1801.08023",
+      "verbatim_excerpt": "\\delta g_\\rho \\simeq \\delta g_P \\simeq -\\frac{25\\alpha}{4\\pi} \\simeq 0.01452"
+    }
+  ],
+  "source_count": 46,
+  "sources_audited": [
+    {
+      "authors_year": "Cyburt, Fields & Olive (2003, PLB 567, 227)",
+      "card_listed": true,
+      "id": "astro-ph/0302431",
+      "topic": "WMAP1 + BBN baseline"
+    },
+    {
+      "authors_year": "Fields (2011/2012, ARNP 61, 47)",
+      "card_listed": true,
+      "id": "1203.3551",
+      "topic": "Primordial Lithium Problem review"
+    },
+    {
+      "authors_year": "Fields, Molaro & Sarkar (PDG 2026, IJMPA 41, 2630011)",
+      "card_listed": true,
+      "id": "PDG-2026-Sec24",
+      "topic": "Official BBN review"
+    },
+    {
+      "authors_year": "Ovchynnikov (2026, CERN-TH-2026-305)",
+      "card_listed": true,
+      "id": "2611.26691",
+      "topic": "Decaying relics & leptonic Q-balls"
+    },
+    {
+      "authors_year": "Cyburt (2004, PRD 70, 023505)",
+      "card_listed": false,
+      "id": "astro-ph/0401091",
+      "topic": "BBN nuclear rates"
+    },
+    {
+      "authors_year": "Serpico et al. (2004, JCAP 0412, 010)",
+      "card_listed": false,
+      "id": "astro-ph/0408076",
+      "topic": "Analytic BBN reaction rate fits"
+    },
+    {
+      "authors_year": "Richard, Michaud & Richer (2005, ApJ 619, 538)",
+      "card_listed": false,
+      "id": "astro-ph/0409672",
+      "topic": "Atomic diffusion & turbulent mixing"
+    },
+    {
+      "authors_year": "Asplund et al. (2006, ApJ 644, 229)",
+      "card_listed": false,
+      "id": "astro-ph/0510636",
+      "topic": "Claimed 6Li plateau"
+    },
+    {
+      "authors_year": "Cyburt & Davids (2008, PRC 78, 064614)",
+      "card_listed": false,
+      "id": "0809.3240",
+      "topic": "3He(alpha,gamma)7Be evaluation"
+    },
+    {
+      "authors_year": "Jedamzik & Pospelov (2009, NJP 11, 105028)",
+      "card_listed": false,
+      "id": "0906.2087",
+      "topic": "BBN and particle dark matter"
+    },
+    {
+      "authors_year": "Pospelov & Pradler (2010, PRD 82, 103514)",
+      "card_listed": false,
+      "id": "1006.4172",
+      "topic": "Metastable GeV-scale decaying particles"
+    },
+    {
+      "authors_year": "Chakraborty, Fields & Olive (2011, PRD 83, 063006)",
+      "card_listed": false,
+      "id": "1011.0722",
+      "topic": "Resonant 7Be destruction"
+    },
+    {
+      "authors_year": "Kirsebom & Davids (2011, PRC 84, 058801)",
+      "card_listed": false,
+      "id": "1109.4690",
+      "topic": "7Be+d 16.8 MeV resonance exclusion"
+    },
+    {
+      "authors_year": "Cyburt et al. (2013, JCAP 1305, 014)",
+      "card_listed": false,
+      "id": "1303.0574",
+      "topic": "BBN constraints & resonances"
+    },
+    {
+      "authors_year": "Lind et al. (2013, A&A 554, A96)",
+      "card_listed": false,
+      "id": "1305.6564",
+      "topic": "3D NLTE 6Li weakening"
+    },
+    {
+      "authors_year": "Hammache et al. (2013, PRC 88, 062802)",
+      "card_listed": false,
+      "id": "1312.0894",
+      "topic": "7Be+3He / 7Be+alpha resonance search"
+    },
+    {
+      "authors_year": "Kusakabe et al. (2014, ApJS 214, 5)",
+      "card_listed": false,
+      "id": "1407.0021",
+      "topic": "Photon cooling, X-particle & PMF"
+    },
+    {
+      "authors_year": "Poulin & Serpico (2015, PRL 114, 091101)",
+      "card_listed": false,
+      "id": "1502.01250",
+      "topic": "EM cascade threshold loophole"
+    },
+    {
+      "authors_year": "Poulin & Serpico (2015, PRD 91, 103007)",
+      "card_listed": false,
+      "id": "1503.04852",
+      "topic": "Nonuniversal BBN EM bounds"
+    },
+    {
+      "authors_year": "Cyburt, Fields, Olive & Yeh (2016, RMP 88, 015004)",
+      "card_listed": false,
+      "id": "1505.01076",
+      "topic": "RMP BBN review"
+    },
+    {
+      "authors_year": "Fu et al. (2015, MNRAS 452, 3256)",
+      "card_listed": false,
+      "id": "1506.05993",
+      "topic": "Pre-MS Li depletion"
+    },
+    {
+      "authors_year": "Goudelis, Pospelov & Pradler (2016, PRL 116, 211303)",
+      "card_listed": false,
+      "id": "1510.08858",
+      "topic": "Deuteron-dissociating light particle"
+    },
+    {
+      "authors_year": "Salvati et al. (2016, JCAP 1608, 022)",
+      "card_listed": false,
+      "id": "1606.06968",
+      "topic": "Sterile neutrino radiative decay"
+    },
+    {
+      "authors_year": "Barbagallo et al. / n_TOF (2016, PRL 117, 152701)",
+      "card_listed": false,
+      "id": "1606.09420",
+      "topic": "7Be(n,alpha)4He cross section"
+    },
+    {
+      "authors_year": "Consiglio et al. (2018, CPC 233, 237)",
+      "card_listed": false,
+      "id": "1712.04378",
+      "topic": "PArthENoPE v2.0"
+    },
+    {
+      "authors_year": "Pitrou, Coc, Uzan & Vangioni (2018, Phys. Rept. 754, 1)",
+      "card_listed": false,
+      "id": "1801.08023",
+      "topic": "PRIMAT precision BBN"
+    },
+    {
+      "authors_year": "Damone et al. / n_TOF (2018, PRL 121, 042701)",
+      "card_listed": false,
+      "id": "1806.03050",
+      "topic": "7Be(n,p)7Li cross section"
+    },
+    {
+      "authors_year": "Arbey et al. (2020, CPC 248, 106982)",
+      "card_listed": false,
+      "id": "1806.11095",
+      "topic": "AlterBBN v2"
+    },
+    {
+      "authors_year": "Rijal et al. (2019, PRL 122, 182701)",
+      "card_listed": false,
+      "id": "1808.07893",
+      "topic": "d + 7Be 0.36 MeV resonance"
+    },
+    {
+      "authors_year": "Fields, Olive, Yeh & Young (2020, JCAP 2003, 010)",
+      "card_listed": false,
+      "id": "1912.01132",
+      "topic": "BBN after Planck"
+    },
+    {
+      "authors_year": "Clara & Martins (2020, A&A 636, A19)",
+      "card_listed": false,
+      "id": "2001.01787",
+      "topic": "Varying fundamental constants"
+    },
+    {
+      "authors_year": "Molaro, Cescutti & Fu (2020, MNRAS 496, 2902)",
+      "card_listed": false,
+      "id": "2006.00787",
+      "topic": "Gaia-Enceladus Li"
+    },
+    {
+      "authors_year": "Gao et al. / GALAH (2020, MNRAS 497, L30)",
+      "card_listed": false,
+      "id": "2006.05173",
+      "topic": "Warm dwarf Li plateau"
+    },
+    {
+      "authors_year": "Wang et al. (2021, MNRAS 500, 2159)",
+      "card_listed": false,
+      "id": "2010.15248",
+      "topic": "3D NLTE Li line formation"
+    },
+    {
+      "authors_year": "Pitrou et al. (2021, MNRAS 502, 2474)",
+      "card_listed": false,
+      "id": "2011.11320",
+      "topic": "PRIMAT D/H tension + errata"
+    },
+    {
+      "authors_year": "Pisanti et al. (2021, JCAP 2104, 020)",
+      "card_listed": false,
+      "id": "2011.11537",
+      "topic": "PArthENoPE D/H vs PRIMAT"
+    },
+    {
+      "authors_year": "Yeh, Olive & Fields (2021, JCAP 2103, 046)",
+      "card_listed": false,
+      "id": "2011.13874",
+      "topic": "Impact of LUNA d(p,gamma)3He"
+    },
+    {
+      "authors_year": "Gariazzo et al. (2022, CPC 271, 108205)",
+      "card_listed": false,
+      "id": "2103.05027",
+      "topic": "PArthENoPE v3.0"
+    },
+    {
+      "authors_year": "Deal & Martins (2021, A&A 653, A48)",
+      "card_listed": false,
+      "id": "2106.13989",
+      "topic": "Stellar depletion + varying constants"
+    },
+    {
+      "authors_year": "Wang et al. (2021, MNRAS 509, 1521)",
+      "card_listed": false,
+      "id": "2110.03822",
+      "topic": "3D NLTE 6Li upper limits"
+    },
+    {
+      "authors_year": "Fields & Olive (2022, JCAP 2210, 078)",
+      "card_listed": false,
+      "id": "2204.03167",
+      "topic": "GCR 6Li depletion bounds"
+    },
+    {
+      "authors_year": "Yeh et al. (2022, JCAP 2210, 046)",
+      "card_listed": false,
+      "id": "2207.13133",
+      "topic": "BBN + CMB BSM limits"
+    },
+    {
+      "authors_year": "Yeh, Olive & Fields (2023, JCAP 2307, 016)",
+      "card_listed": false,
+      "id": "2303.04140",
+      "topic": "Neutron lifetime & BBN fits"
+    },
+    {
+      "authors_year": "Molaro et al. (2024, A&A 690, A38)",
+      "card_listed": false,
+      "id": "2407.10818",
+      "topic": "SMC Sk 143 interstellar Li"
+    },
+    {
+      "authors_year": "Nguyen et al. (2025, A&A 696, A136)",
+      "card_listed": false,
+      "id": "2408.05039",
+      "topic": "Thermohaline / PMS Li"
+    },
+    {
+      "authors_year": "Borisov, Prantzos & Charbonnel (2024, A&A 691, A142)",
+      "card_listed": false,
+      "id": "2410.01880",
+      "topic": "Galactic Li evolution & depletion"
+    }
+  ],
+  "uncovered_card_source": "2024 NSAC Nuclear Science Long Range Plan policy PDF (non-technical roadmap)"
+}

@@ -1,0 +1,322 @@
+{
+  "c99_jacobian_full": {
+    "N_eff": {
+      "D_H": 0.403662,
+      "He3T": 0.144082,
+      "Li6": 0.615472,
+      "Li7": -0.293,
+      "Y_p": 0.164906
+    },
+    "adg": {
+      "D_H": -2e-06,
+      "He3T": 1e-06,
+      "Li6": 0.999998,
+      "Li7": 4e-06,
+      "Y_p": 0.0
+    },
+    "ahe3g": {
+      "D_H": 2e-06,
+      "He3T": -3e-05,
+      "Li6": 2e-06,
+      "Li7": 0.966275,
+      "Y_p": -0.0
+    },
+    "atg": {
+      "D_H": -4e-06,
+      "He3T": 1.1e-05,
+      "Li6": -4e-06,
+      "Li7": 0.027198,
+      "Y_p": 0.0
+    },
+    "be7dpa": {
+      "D_H": -0.0,
+      "He3T": -0.0,
+      "Li6": -0.0,
+      "Li7": -0.00824,
+      "Y_p": 0.0
+    },
+    "be7na": {
+      "D_H": -0.0,
+      "He3T": -0.0,
+      "Li6": -0.0,
+      "Li7": -0.01232,
+      "Y_p": 0.0
+    },
+    "be7np": {
+      "D_H": -3e-06,
+      "He3T": 0.0,
+      "Li6": -3e-06,
+      "Li7": -0.715936,
+      "Y_p": 0.0
+    },
+    "ddn": {
+      "D_H": -0.554605,
+      "He3T": 0.198249,
+      "Li6": -0.547059,
+      "Li7": 0.714618,
+      "Y_p": 0.006178
+    },
+    "ddp": {
+      "D_H": -0.446695,
+      "He3T": -0.249237,
+      "Li6": -0.439521,
+      "Li7": 0.073035,
+      "Y_p": 0.005045
+    },
+    "dpg": {
+      "D_H": -0.330476,
+      "He3T": 0.374852,
+      "Li6": -0.329602,
+      "Li7": 0.614312,
+      "Y_p": 0.000227
+    },
+    "eta10": {
+      "D_H": -1.616527,
+      "He3T": -0.59769,
+      "Li6": -1.539781,
+      "Li7": 2.136161,
+      "Y_p": 0.039017
+    },
+    "he3dp": {
+      "D_H": -0.011337,
+      "He3T": -0.775253,
+      "Li6": -0.011441,
+      "Li7": -0.770893,
+      "Y_p": 5.1e-05
+    },
+    "he3np": {
+      "D_H": 0.024305,
+      "He3T": -0.158909,
+      "Li6": 0.024539,
+      "Li7": -0.258238,
+      "Y_p": 6e-06
+    },
+    "li6pa": {
+      "D_H": 0.0,
+      "He3T": -0.0,
+      "Li6": -0.973157,
+      "Li7": -0.0,
+      "Y_p": 0.0
+    },
+    "li7dna": {
+      "D_H": 0.0,
+      "He3T": 0.0,
+      "Li6": 0.0,
+      "Li7": -1.9e-05,
+      "Y_p": -0.0
+    },
+    "li7pa": {
+      "D_H": -0.0,
+      "He3T": -0.0,
+      "Li6": -0.0,
+      "Li7": -0.055273,
+      "Y_p": 0.0
+    },
+    "png": {
+      "D_H": -0.194163,
+      "He3T": 0.075975,
+      "Li6": -0.189525,
+      "Li7": 1.337279,
+      "Y_p": 0.004604
+    },
+    "tau_n": {
+      "D_H": 0.411948,
+      "He3T": 0.147092,
+      "Li6": 1.377221,
+      "Li7": 0.423499,
+      "Y_p": 0.733227
+    },
+    "tdn": {
+      "D_H": -0.000149,
+      "He3T": -0.007946,
+      "Li6": -0.000197,
+      "Li7": -0.020724,
+      "Y_p": -1e-06
+    },
+    "tpg": {
+      "D_H": -0.00055,
+      "He3T": 0.003024,
+      "Li6": -0.000575,
+      "Li7": 0.020704,
+      "Y_p": 2e-06
+    }
+  },
+  "cd08_vs_serpico34_7Li_shift_pct": 15.9627,
+  "convergence_check": {
+    "n1600": {
+      "D_H": 2.56495631e-05,
+      "Li7": 4.88216376e-10,
+      "Y_p": 0.2453969
+    },
+    "n3200": {
+      "D_H": 2.57020294e-05,
+      "Li7": 4.86511219e-10,
+      "Y_p": 0.24539505
+    },
+    "n800": {
+      "D_H": 2.54098998e-05,
+      "Li7": 4.9608397e-10,
+      "Y_p": 0.24540414
+    }
+  },
+  "eta_only_nogo_arb80": {
+    "D_H_boost_factor": "2.486730250",
+    "D_H_pull_vs_PDG2026_sigma": "128.57653",
+    "D_H_resulting_1e5": "6.236719468",
+    "R_Li_PDG2026": "3.255172414",
+    "eta10_needed_from_YOF2023_slopes": "3.504520530"
+  },
+  "key_conclusion": "At eta_10 = 6.12, >93% of primordial 7Li is synthesized as 7Be via 3He(alpha,gamma)7Be and regulated by 7Be(n,p)7Li; moving eta_10 down to 3.50 to match PDG 2026 7Li blows up D/H by 2.49x (>125 sigma). Injecting thermal neutrons (or converting p->n) after 7Be formation destroys 7Be via 7Be(n,p)7Li+7Li(p,a)4He but simultaneously raises D/H via p(n,gamma)d by tens of percent before 7Li reaches the PDG 2-sigma ceiling, quantitatively reproducing the Coc et al. (2014) / PDG 2026 / Ovchynnikov (2026) no-go wall unless later electromagnetic cascades remove the excess deuterium.",
+  "literature_dh_sensitivities_comparison": {
+    "PArthENoPE_2011_11537": {
+      "dd_sum": -0.9299999999999999,
+      "ddn": -0.51,
+      "ddp": -0.42,
+      "dpg": -0.31,
+      "png": -0.2
+    },
+    "PRIMAT_2011_11320": {
+      "dd_sum": -1.0,
+      "ddn": -0.54,
+      "ddp": -0.46,
+      "dpg": -0.32
+    },
+    "YOF_2023_2303_04140_eta_slopes": {
+      "D_H": -1.634,
+      "He3_H": -0.57,
+      "Li7_H": 2.117,
+      "Y_p": 0.04
+    }
+  },
+  "mass7_valley_info": {
+    "Be7_frac_at_eta10_6p00": 0.93179,
+    "Be7_frac_at_min": 0.25914,
+    "Li7_min_1e10": 1.1307,
+    "eta10_50pct_Be7_crossover": 3.093,
+    "eta10_min_Li7": 2.5
+  },
+  "mc_10000_summary": {
+    "D_H": {
+      "mean": 2.5118662e-05,
+      "q16": 2.4715089e-05,
+      "q50": 2.5115065e-05,
+      "q84": 2.5517392e-05,
+      "rel_pct": 1.592,
+      "std": 3.9983401e-07
+    },
+    "He3T_H": {
+      "mean": 1.0121246e-05,
+      "rel_pct": 2.125,
+      "std": 2.1509489e-07
+    },
+    "Li7_H": {
+      "mean": 5.071938e-10,
+      "q16": 4.687768e-10,
+      "q50": 5.0552453e-10,
+      "q84": 5.4657365e-10,
+      "rel_pct": 7.656,
+      "std": 3.8829298e-11
+    },
+    "Y_p": {
+      "mean": 0.2454127,
+      "q16": 0.2452911,
+      "q50": 0.2454135,
+      "q84": 0.2455326,
+      "std": 0.0001226
+    },
+    "n_draws": 10000
+  },
+  "neutron_injection_nogo_summary": {
+    "t_inj_10000s": {
+      "at_Li7_1p95e10_PDG_2sig": null,
+      "at_Li7_2p35e10_Sbordone_2sig": null,
+      "bracket_195": null,
+      "bracket_235": null
+    },
+    "t_inj_1000s": {
+      "at_Li7_1p95e10_PDG_2sig": {
+        "D_H_excess_pct": 30.13,
+        "D_H_ratio": 1.3013,
+        "Y_p": 0.24541,
+        "dYn": 1.19e-05
+      },
+      "at_Li7_2p35e10_Sbordone_2sig": {
+        "D_H_excess_pct": 23.22,
+        "D_H_ratio": 1.2322,
+        "Y_p": 0.24541,
+        "dYn": 9.1e-06
+      },
+      "bracket_195": {
+        "D_H_ratio": 1.4987,
+        "Li7_1e10": 1.1201,
+        "Li7_ratio": 0.22943,
+        "Y_p": 0.245419,
+        "dYn": 2e-05,
+        "t_inj_s": 1000
+      },
+      "bracket_235": {
+        "D_H_ratio": 1.25434,
+        "Li7_1e10": 2.1475,
+        "Li7_ratio": 0.43986,
+        "Y_p": 0.245409,
+        "dYn": 1e-05,
+        "t_inj_s": 1000
+      }
+    },
+    "t_inj_3000s": {
+      "at_Li7_1p95e10_PDG_2sig": {
+        "D_H_excess_pct": 297.09,
+        "D_H_ratio": 3.9709,
+        "Y_p": 0.24544,
+        "dYn": 8.79e-05
+      },
+      "at_Li7_2p35e10_Sbordone_2sig": {
+        "D_H_excess_pct": 130.8,
+        "D_H_ratio": 2.308,
+        "Y_p": 0.24542,
+        "dYn": 3.82e-05
+      },
+      "bracket_195": {
+        "D_H_ratio": 4.36371,
+        "Li7_1e10": 1.9013,
+        "Li7_ratio": 0.38943,
+        "Y_p": 0.245441,
+        "dYn": 0.0001,
+        "t_inj_s": 3000
+      },
+      "bracket_235": {
+        "D_H_ratio": 2.37139,
+        "Li7_1e10": 2.2997,
+        "Li7_ratio": 0.47105,
+        "Y_p": 0.245418,
+        "dYn": 4e-05,
+        "t_inj_s": 3000
+      }
+    },
+    "t_inj_300s": {
+      "at_Li7_1p95e10_PDG_2sig": null,
+      "at_Li7_2p35e10_Sbordone_2sig": null,
+      "bracket_195": null,
+      "bracket_235": null
+    }
+  },
+  "ntof2018_7Li_shift_pct": -7.3823,
+  "python_vs_c99_solver_check": {
+    "D_H": 0.0026673630851376836,
+    "He3_plus_T_H": 0.0014370482854323284,
+    "Li6_H": 0.0026464879325830857,
+    "Li7_tot_H": 0.00458018272001179,
+    "Y_p": 2.5694975618612223e-05
+  },
+  "slurm_job_id": "63965935",
+  "symbolic_qss_proof": {
+    "D_boost_for_eta_fix_expr": "R_Li**(alpha_D/alpha_7)",
+    "Y7_qss": "Y_3*Y_4*s_34/(Y_d*s_7d + Y_n*s_7n)",
+    "dlnY7_dlnY3_n_limit": "1",
+    "dlnY7_dlnYn_n_limit": "-1",
+    "dlnY7_dlns34_n_limit": "1",
+    "dlnY7_dlns7n_n_limit": "-1",
+    "n_b_cancels_identically": true
+  },
+  "theorem": "Theorem 1 \u2014 Exact analytic QSS mass-7 Jacobian, eta-scaling no-go & thermal neutron-injection bound"
+}

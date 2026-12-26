@@ -1,0 +1,265 @@
+{
+  "coulomb_comparison_0p30_MeV": {
+    "7Be+3He (Z1Z2=8)": {
+      "Gamma_W_keV": 0.03664077,
+      "P0": 1.3598531e-05,
+      "R_fm": 4.697,
+      "gW_MeV": 1.3472
+    },
+    "7Be+4He (Z1Z2=8)": {
+      "Gamma_W_keV": 0.01201565,
+      "P0": 5.864542e-06,
+      "R_fm": 4.9,
+      "gW_MeV": 1.0244
+    },
+    "7Be+d (Z1Z2=4)": {
+      "Gamma_W_keV": 90.2334,
+      "P0": 0.02221776,
+      "R_fm": 4.442,
+      "gW_MeV": 2.0307
+    }
+  },
+  "gamow_window_7Be_d_T9_0p5": {
+    "Delta_FWHM_MeV": "0.28639706",
+    "E0_MeV": "0.22484171",
+    "mu_7Be_d_amu": "1.5649164968"
+  },
+  "key_conclusion": "At the BBN Gamow window (E_0 = 0.225 MeV, Delta = 0.286 MeV at T_9 = 0.5), destroying 2/3 of 7Be via a single narrow 7Be(d,p)2alpha resonance requires omega*gamma exceeding the exact s-wave single-particle Wigner bound (r_0 = 1.4 fm, omega = 1/2) by factors of 8.9x-4570x across E_R in [0.05, 0.36] MeV. Adding Rijal et al. (2019)'s isolated E_R = 0.36 MeV, omega*gamma = 1.7 keV peak atop CF88/Serpico reduces 7Li by only 0.269% in our solver (their full R-matrix rate with sub-threshold states and broad continuum reports 9-16%, still far short of 3x). Meanwhile 7Be+3He and 7Be+alpha suffer Z1Z2=8 Coulomb suppression (P_0 ~ 10^-5 to 10^-6 at 0.30 MeV), and n_TOF rules out a 3x fix from 7Be(n,p)7Li or 7Be(n,alpha)4He.",
+  "lab_exclusions": {
+    "7Be_3He_and_alpha_Hammache2013_1312_0894": {
+      "finding": "Spectroscopic search excludes hypothesized resonant states in 10C / 11C; combined with Z1*Z2=8 Coulomb suppression (P_0 ~ 10^-5 to 10^-6 at 0.30 MeV), 7Be+3He and 7Be+alpha cannot destroy 7Be."
+    },
+    "7Be_dp_2a_KirsebomDavids2011_1109_4690": {
+      "finding": "Rules out the 16.8 MeV resonance as a solution to the 7Li problem (requires unphysically large deuteron width / wrong parity & partial-width balance).",
+      "state": "16.8 MeV in 9B (9B* -> p + 8Be*(16.626 MeV))"
+    },
+    "7Be_dp_2a_Rijal2019_1808_07893": {
+      "c99_solver_drop_pct": 0.269,
+      "measured_E_R_MeV": "0.36(5)",
+      "measured_omega_gamma_keV": "1.7(5)",
+      "published_Li7_with": "4.24-4.61e-10",
+      "published_Li7_without": "5.05-5.08e-10"
+    },
+    "7Be_na_4He_Barbagallo2016_1606_09420": {
+      "finding": "n_TOF EAR2 measurement exceeds Wagoner estimate by >20x below 100 eV (pure 1/v s-wave, excluding large p-wave enhancement), yet overall thermal/BBN rate remains far below 7Be(n,p)7Li (~1% effect on 7Li)."
+    },
+    "7Be_np_7Li_Damone2018_1806_03050": {
+      "finding": "n_TOF measurement lowers predicted 7Li/H from 5.46e-10 to 5.26 +/- 0.40e-10 (at most ~12% decrease, -7.38% in our BBN network solver)."
+    }
+  },
+  "slurm_resonance_3x_exclusion": {
+    "be7_dp_2a": [
+      {
+        "E_R_MeV": 0.02,
+        "omega_gamma_keV": 0.07685804
+      },
+      {
+        "E_R_MeV": 0.05,
+        "omega_gamma_keV": 0.2946716
+      },
+      {
+        "E_R_MeV": 0.08,
+        "omega_gamma_keV": 0.8478704
+      },
+      {
+        "E_R_MeV": 0.12,
+        "omega_gamma_keV": 2.992797
+      },
+      {
+        "E_R_MeV": 0.16,
+        "omega_gamma_keV": 9.762067
+      },
+      {
+        "E_R_MeV": 0.2,
+        "omega_gamma_keV": 30.53247
+      },
+      {
+        "E_R_MeV": 0.25,
+        "omega_gamma_keV": 122.666
+      },
+      {
+        "E_R_MeV": 0.3,
+        "omega_gamma_keV": 480.9748
+      },
+      {
+        "E_R_MeV": 0.36,
+        "omega_gamma_keV": 2426.697
+      },
+      {
+        "E_R_MeV": 0.45,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.55,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.7,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.85,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 1.0,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 1.25,
+        "omega_gamma_keV": -1.0
+      }
+    ],
+    "be7_n_alpha": [
+      {
+        "E_R_MeV": 0.02,
+        "omega_gamma_keV": 13.29929
+      },
+      {
+        "E_R_MeV": 0.05,
+        "omega_gamma_keV": 34.30889
+      },
+      {
+        "E_R_MeV": 0.08,
+        "omega_gamma_keV": 84.00058
+      },
+      {
+        "E_R_MeV": 0.12,
+        "omega_gamma_keV": 265.4292
+      },
+      {
+        "E_R_MeV": 0.16,
+        "omega_gamma_keV": 814.1766
+      },
+      {
+        "E_R_MeV": 0.2,
+        "omega_gamma_keV": 2450.137
+      },
+      {
+        "E_R_MeV": 0.25,
+        "omega_gamma_keV": 9534.021
+      },
+      {
+        "E_R_MeV": 0.3,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.36,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.45,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.55,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.7,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 0.85,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 1.0,
+        "omega_gamma_keV": -1.0
+      },
+      {
+        "E_R_MeV": 1.25,
+        "omega_gamma_keV": -1.0
+      }
+    ]
+  },
+  "symbolic_proofs": {
+    "amgm_optimal_partition": "Gamma_i = Gamma_f = Gamma_tot / 2 -> omega*gamma_max = omega*Gamma_tot / 4",
+    "breit_wigner_integral_equals_2pi_over_Gamma": true,
+    "d_omega_gamma_d_Gamma_other": "-Gamma_f*Gamma_i/(Gamma_f + Gamma_i + Gamma_other)**2",
+    "narrow_resonance_sigv_identity_residual": "0"
+  },
+  "theorem": "Theorem 2 \u2014 Narrow-resonance Breit-Wigner rate, AM-GM optimality, Wigner limit & 7Be exclusion audit",
+  "wigner_and_exclusion_table_7Be_d": [
+    {
+      "E_R_MeV": 0.05,
+      "Gamma_d_Wigner_l0_keV": 0.0003,
+      "P_l0": 6e-08,
+      "P_l1": 1e-08,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 0.0001,
+      "omega_gamma_needed_3x_keV": 0.2947,
+      "theta_d2_needed_min": 4569.7695
+    },
+    {
+      "E_R_MeV": 0.12,
+      "Gamma_d_Wigner_l0_keV": 0.6079,
+      "P_l0": 0.00014967,
+      "P_l1": 1.764e-05,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 0.152,
+      "omega_gamma_needed_3x_keV": 2.9928,
+      "theta_d2_needed_min": 19.6936
+    },
+    {
+      "E_R_MeV": 0.16,
+      "Gamma_d_Wigner_l0_keV": 3.9175,
+      "P_l0": 0.00096458,
+      "P_l1": 0.00012271,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 0.9794,
+      "omega_gamma_needed_3x_keV": 9.7621,
+      "theta_d2_needed_min": 9.9678
+    },
+    {
+      "E_R_MeV": 0.2,
+      "Gamma_d_Wigner_l0_keV": 13.7053,
+      "P_l0": 0.00337459,
+      "P_l1": 0.0004631,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 3.4263,
+      "omega_gamma_needed_3x_keV": 30.5325,
+      "theta_d2_needed_min": 8.9112
+    },
+    {
+      "E_R_MeV": 0.25,
+      "Gamma_d_Wigner_l0_keV": 41.0499,
+      "P_l0": 0.01010752,
+      "P_l1": 0.00152412,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 10.2625,
+      "omega_gamma_needed_3x_keV": 122.666,
+      "theta_d2_needed_min": 11.9529
+    },
+    {
+      "E_R_MeV": 0.3,
+      "Gamma_d_Wigner_l0_keV": 90.2334,
+      "P_l0": 0.02221776,
+      "P_l1": 0.00367737,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 22.5584,
+      "omega_gamma_needed_3x_keV": 480.9748,
+      "theta_d2_needed_min": 21.3214
+    },
+    {
+      "E_R_MeV": 0.36,
+      "Gamma_d_Wigner_l0_keV": 180.7527,
+      "P_l0": 0.0445059,
+      "P_l1": 0.0082168,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 45.1882,
+      "omega_gamma_needed_3x_keV": 2426.697,
+      "theta_d2_needed_min": 53.702
+    },
+    {
+      "E_R_MeV": 0.55,
+      "Gamma_d_Wigner_l0_keV": 653.1824,
+      "P_l0": 0.16083011,
+      "P_l1": 0.04060415,
+      "allowed_by_Wigner_limit": false,
+      "omega_gamma_Wigner_bound_keV": 163.2956,
+      "omega_gamma_needed_3x_keV": -1.0,
+      "theta_d2_needed_min": null
+    }
+  ]
+}
